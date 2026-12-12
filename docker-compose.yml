@@ -9,18 +9,24 @@ services:
       - POKEMANTLE_NAME_MAP=/data/name_map.csv
       - POKEMANTLE_OLD_SECRET=/data/old_secret.csv
       - POKEMANTLE_PRODUCTION=True
-      - POKEMANTLE_CORS_ORIGIN=http://localhost:3000
+      - POKEMANTLE_CORS_ORIGIN=*
     volumes:
       - ./data:/data
+
   frontend:
-    build: ./frontend
+    build:
+      context: ./frontend
+      args:
+        - NUXT_APP_BASE_URL=/pokemantle/
     ports:
       - 3000:80
     environment:
-      - NUXT_PUBLIC_API_CLIENT_BASE=http://localhost:8000
-      - NUXT_PUBLIC_SPRITE_BASE=http://localhost:8001
+      - NUXT_PUBLIC_API_CLIENT_BASE=/pokemantle/api
+      - NUXT_PUBLIC_SPRITE_BASE=/pokemantle/sprite
       - NUXT_API_SERVER_BASE=http://backend:80
       - POKEMANTLE_PRODUCTION=True
+      - NUXT_APP_BASE_URL=/pokemantle/
+      - NUXT_PUBLIC_FRONTEND_BASE=http://yeardayhour.duckdns.org/pokemantle
 
   sprite:
     image: nginx:alpine

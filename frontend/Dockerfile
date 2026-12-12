@@ -8,6 +8,9 @@ RUN npm ci
 
 COPY . .
 
+ARG NUXT_APP_BASE_URL=/pokemantle/
+ENV NUXT_APP_BASE_URL=$NUXT_APP_BASE_URL
+
 RUN npm run build
 
 FROM node:18-alpine AS runner
