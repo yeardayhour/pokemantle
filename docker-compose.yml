@@ -22,7 +22,7 @@ services:
       - 3000:80
     environment:
       - NUXT_PUBLIC_API_CLIENT_BASE=/pokemantle/api
-      - NUXT_PUBLIC_SPRITE_BASE=/pokemantle/sprite
+      - NUXT_PUBLIC_SPRITE_BASE=/pokemantle/sprites
       - NUXT_API_SERVER_BASE=http://backend:80
       - POKEMANTLE_PRODUCTION=True
       - NUXT_APP_BASE_URL=/pokemantle/
